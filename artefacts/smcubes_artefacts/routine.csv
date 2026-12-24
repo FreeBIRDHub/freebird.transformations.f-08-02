@@ -1,0 +1,252 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_08.02,,GEN,FREEBIRD,R_F_08.02,R_F_08.02,Generating F_08.02 - Subordinated liabilities,"Update TableCube
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,
+SBRDNTD_DBT = SBRDNTD_DBT,
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN;",,2026-03-01,9999-12-31
+R_F_08.02_ALL,,GEN,FREEBIRD,R_F_08.02_ALL,R_F_08.02_ALL,Generating common rules for F_08.02 - Subordinated liabilities,"Select *
+where
+FNRP_RPRTNG_SCHM in (FNRP_RPRTNG_SCHM_1, FNRP_RPRTNG_SCHM_2, FNRP_RPRTNG_SCHM_3);",,2026-03-01,9999-12-31
+R_F_08.02_C0010,,GEN,FREEBIRD,R_F_08.02_C0010,R_F_08.02_C0010,Generating F_08.02 - Carrying amount: Designated at fair value through profit or loss,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_392
+where
+CRRYNG_AMNT > 0
+and ACCNTNG_CLSSFCTN in (ACCNTNG_CLSSFCTN_25, ACCNTNG_CLSSFCTN_35);",,2026-03-01,9999-12-31
+R_F_08.02_C0020,,GEN,FREEBIRD,R_F_08.02_C0020,R_F_08.02_C0020,Generating F_08.02 - Carrying amount: At amortized cost,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_21
+where
+CRRYNG_AMNT > 0
+and
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_21;",,2026-03-01,9999-12-31
+R_F_08.02_C0030,,GEN,FREEBIRD,R_F_08.02_C0030,R_F_08.02_C0030,Generating F_08.02 - Carrying amount: At a cost-based method,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_31
+where
+CRRYNG_AMNT > 0
+and
+ACCNTNG_CLSSFCTN = ACCNTNG_CLSSFCTN_31;",,2026-03-01,9999-12-31
+R_F_08.02_R0010,,GEN,FREEBIRD,R_F_08.02_R0010,R_F_08.02_R0010,Generating F_08.02 - Deposits,"Update DataPointCube
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_1122,
+SBRDNTD_DBT = SBRDNTD_DBT_1
+where
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_1122
+and
+SBRDNTD_DBT = SBRDNTD_DBT_1;",,2026-03-01,9999-12-31
+R_F_08.02_R0020,,GEN,FREEBIRD,R_F_08.02_R0020,R_F_08.02_R0020,Generating F_08.02 - Debt securities issued,"Update DataPointCube
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_1123,
+SBRDNTD_DBT = SBRDNTD_DBT_1
+where
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_1123
+and
+SBRDNTD_DBT = SBRDNTD_DBT_1;",,2026-03-01,9999-12-31
+R_F_08.02_R0030,,GEN,FREEBIRD,R_F_08.02_R0030,R_F_08.02_R0030,Generating F_08.02 - Subordinated financial liabilities,"Update DataPointCube -- The following algorithm corresponds to SUM(R0010, R0020)
+set
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V = TYP_INSTRMNT_T13,
+SBRDNTD_DBT = SBRDNTD_DBT_1
+where
+TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V in (TYP_INSTRMNT_1122, TYP_INSTRMNT_1123)
+and
+SBRDNTD_DBT = SBRDNTD_DBT_1;",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_08.02_OL__INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.INSTRMNT_RL.SBRDNTD_DBT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the INSTRMNT_TYP_PRDCT_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.INSTRMNT_RL.SBRDNTD_DBT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.DBT_SCRTY_ISSD.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_INSTRMNT_1123_DBT_SCRTY_ISSD__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.DBT_SCRTY_ISSD.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_INSTRMNT_1123_DBT_SCRTY_ISSD__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_INSTRMNT_1123_DBT_SCRTY_ISSD__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_INSTRMNT_1123_DBT_SCRTY_ISSD__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_INSTRMNT_1123_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.INSTRMNT_RL.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.INSTRMNT_RL.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.INSTRMNT_RL.SBRDNTD_DBT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_ASST_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_INSTRMNT_RL slice in report F 08.02,"	@lineage(dependencies={""INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.INSTRMNT_RL.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD__CRRYNG_AMNT,,GEN,FREEBIRD,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,CRRYNG_AMNT,Populate Carrying amount (CRRYNG_AMNT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def CRRYNG_AMNT(self):
+		return self.DBT_SCRTY_ISSD.CRRYNG_AMNT
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD__ACCNTNG_CLSSFCTN,,GEN,FREEBIRD,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,ACCNTNG_CLSSFCTN,Populate Accounting classification (ACCNTNG_CLSSFCTN) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN""})
+	def ACCNTNG_CLSSFCTN(self):
+		return self.DBT_SCRTY_ISSD.ACCNTNG_CLSSFCTN
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,,GEN,FREEBIRD,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V,Populate Type of Financial Liability Instrument according to Annex V (TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V""})
+	def TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V(self):
+		return self.DBT_SCRTY_ISSD.TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V
+",,,
+BIRD_EX_VALUE__F_08.02_OL__TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD__SBRDNTD_DBT,,GEN,FREEBIRD,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,SBRDNTD_DBT,Populate Subordinated debt (SBRDNTD_DBT) for the TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD slice in report F 08.02,"	@lineage(dependencies={""SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT""})
+	def SBRDNTD_DBT(self):
+		return self.SCRTY_EXCHNG_TRDBL_DRVTV.SBRDNTD_DBT
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0010_C0010_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0010 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0010 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0010_C0020_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0020 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0020 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0010_C0030_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0030 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0010, column 0030 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_DBT_SCRTY_ISSD.CRRYNG_AMNT"", ""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_1122_INSTRMNT_RL.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0020_C0010_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0010 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0010 (F 08.02)","	@lineage(dependencies={""TYP_INSTRMNT_1123_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0020_C0020_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0020 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0020 (F 08.02)","	@lineage(dependencies={""TYP_INSTRMNT_1123_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0020_C0030_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0030 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0020, column 0030 (F 08.02)","	@lineage(dependencies={""TYP_INSTRMNT_1123_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0030_C0010_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0010 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0010 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0030_C0020_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0020 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0020 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_08.02_R0030_C0030_OL__CRRYNG_AMNT,,GEN,FREEBIRD,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0030 (F 08.02)",metric_value,"Aggregate Carrying amount (CRRYNG_AMNT) for datapoint row 0030, column 0030 (F 08.02)","	@lineage(dependencies={""TYP_FNNCL_LBLTY_INSTRMNT_ANNX_V_TYP_INSTRMNT_T13_DBT_SCRTY_ISSD.CRRYNG_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_08_02_OLs:
+			value = item.CRRYNG_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
